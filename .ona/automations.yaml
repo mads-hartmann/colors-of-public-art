@@ -1,0 +1,27 @@
+tasks:
+  install:
+    name: Install dependencies
+    command: bash .devcontainer/install-dev-deps.sh
+    triggeredBy:
+      - postDevcontainerStart
+
+  download-sample:
+    name: Download sample images
+    command: bash .devcontainer/install-dev-deps.sh && PYTHONPATH=src .venv/bin/python src/cli/download.py --count 10
+    triggeredBy:
+      - manual
+
+  analyze-sample:
+    name: Analyze sample images
+    command: bash .devcontainer/install-dev-deps.sh && PYTHONPATH=src .venv/bin/python src/cli/analyze.py --start 0 --end 10
+    triggeredBy:
+      - manual
+
+services:
+  web:
+    name: Web server
+    triggeredBy:
+      - manual
+    commands:
+      start: bash .devcontainer/install-dev-deps.sh && PYTHONPATH=src .venv/bin/python src/web/server.py
+      ready: curl -sf http://localhost:8080
